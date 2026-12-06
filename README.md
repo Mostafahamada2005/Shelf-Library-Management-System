@@ -97,11 +97,10 @@ Add screenshots of the application here to demonstrate its interface and main fu
 
 ## 👨‍💻 Contributors
 
-*Mostafa Hamada 
-
-Adham farid 
-* hassan eletreby
-* Ali hany
+Mostafa Hamada 
+Adham Farid 
+Hassan Eletreby
+ Ali Hany
 
 
 ## 📄 License
