@@ -1,0 +1,81 @@
+﻿Shelf 3.1 - automated test results
+Date: 2026-12-05
+Node: v24.22.3
+Command: node --test --test-concurrency=1 (run in app/)
+
+ok 1 - starter catalogue loads once with publication details and shelf locations
+ok 2 - search covers subject, publisher, description and ISBN
+ok 3 - librarians add complete book records; validation, duplicates and roles are enforced
+ok 4 - bulk import adds and updates rows atomically and reports the failing row
+ok 5 - withdrawn books are hidden from readers and cannot be borrowed or reserved
+ok 6 - only readers who borrowed a book can review it; staff can moderate
+ok 7 - notifications: reservation ready, due soon and overdue reminders; private and markable
+ok 8 - administrators reset passwords and disable accounts; sessions are revoked
+ok 9 - scanner assets are served and the camera is allowed only for this site
+ok 10 - the in-app scanner library decodes the book QR codes the server generates
+ok 11 - phone mode accepts this computer’s network address and puts it in QR codes
+ok 12 - overdue loans block borrowing, late returns create fines, unpaid fines block until staff settle them
+ok 13 - a reader whose waiting-list turn comes has a pickup window, then the place passes on
+ok 14 - lost books: report needs a loan, librarians confirm with a charge, found books waive it
+ok 15 - lost loans do not count toward the limit and can be closed when a replacement arrives
+ok 16 - damage charges apply only to the reporter's own loan
+ok 17 - registration creates student only, supports sign-in and rejects duplicates
+ok 18 - saved books and reading progress are private; invalid progress rejected
+ok 19 - queue priority, cancellation, one renewal, ownership and waiting readers enforced
+ok 20 - purchase votes toggle, group membership protects notes
+ok 21 - book reports private, staff response and location assignment restricted
+ok 22 - feature endpoints require session and CSRF; QR endpoint generates local SVG
+ok 23 - QR handovers wait for staff confirmation, create a loan once, and process returns
+ok 24 - queue releases every available copy to readers in order
+ok 25 - pending handovers can be cancelled by their owner, but not another reader
+ok 26 - librarians manage subject and level while students cannot
+ok 27 - 1. SQL Injection Testing — Query parameters & mutation bodies use prepared statements
+ok 28 - 2. Cross-Site Scripting (XSS) Testing — Stored payloads treated as literal text; strict CSP
+ok 29 - 3. Authentication Testing — Generic errors, scrypt hashing, brute force throttling
+ok 30 - 4. Authorization and RBAC Testing — Strict server-enforced role gates and IDOR prevention
+ok 31 - 5. Session Management Testing — Token hashing, idle/absolute timeout, session revocation
+ok 32 - 6. Input Validation Testing — Bounds checking, schema integrity, JSON size limits
+ok 33 - 7. CSRF Testing — Same-origin validation & cryptographic X-CSRF-Token enforcement
+ok 34 - 8. File Upload & Media Boundary Testing — Non-JSON/Multipart rejected (415); private files shielded
+ok 35 - revoked administrator cannot complete a role change already in progress
+ok 36 - logout stops a librarian book write already in progress
+ok 37 - session expiry stops a staff write already in progress
+ok 38 - active student loans remain visible beyond the history display limit
+ok 39 - malformed JSON returns a controlled error and preserves service and records
+ok 40 - protected endpoints reject anonymous users; secrets stay out of responses
+ok 41 - CSRF token and same-origin checks reject forged state changes
+ok 42 - RBAC is enforced by the server on staff and administration routes
+ok 43 - ownership prevents reading or returning another student’s loan
+ok 44 - parameterized SQL treats injection as data and does not alter tables
+ok 45 - server validation rejects overlong text, unknown fields and invalid quantities
+ok 46 - stored markup remains literal data; CSP disallows inline script
+ok 47 - concurrent borrowing of the last copy permits exactly one loan
+ok 48 - loan rules stop duplicates, fourth loans and invalid inventory reductions
+ok 49 - admin manages roles; changes revoke sessions and self-demotion is blocked
+ok 50 - password changes revoke all sessions; old credentials fail
+ok 51 - logout revokes session; expired sessions stop working
+ok 52 - audit records cannot be updated or deleted through normal SQL
+ok 53 - static allowlist and host validation protect local data
+ok 54 - backup snapshot preserves database consistency and logical records
+ok 55 - login errors are generic and repeated attempts are throttled
+ok 56 - courses: staff create and assign reading; enrolment and chapter guidance persist
+ok 57 - plans and private research: ownership, progress limits and folder boundaries
+ok 58 - rooms: capacity, overlap, ownership, check-in window and no-show release
+ok 59 - publication metadata: rejects unsafe URLs, requires access rights, emits citation warnings
+ok 60 - preferences are private and card lookup is staff-only; checkout batches are atomic
+ok 61 - research help and consultation slots: staff replies and exclusive reservations
+ok 62 - donations: acceptance required before cataloguing; duplicates add one copy only
+ok 63 - inventory and demand data are staff-only; scans update counts without duplication
+ok 64 - UI flows: registration, login, catalogue, saved books, progress, renewal, groups and reports
+# tests 64
+# pass 64
+# fail 0
+# duration_ms 49000.7417
+
+Browser checks (built-in browser, real server with the starter catalogue):
+- 72 books, paged 24 at a time; search; book page; borrow; review; deep link /?book=12.
+- Scanner: manual fallback routes book IDs, book links and card links (the camera itself is blocked in the test browser).
+- Librarian: add book, CSV import, card lookup, respond to ticket.
+- Admin: reset password; disabled account refused at login with 403.
+- Clicking every button as student, librarian and admin produced no JavaScript errors.
+

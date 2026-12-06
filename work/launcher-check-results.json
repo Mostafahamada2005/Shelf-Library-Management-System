@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "checks": [
+    "ZIP contains the current launcher and all required app files",
+    "Launcher-only ZIP preview shows extraction instructions and exits cleanly",
+    "Launcher from the fully extracted ZIP starts the server and serves the homepage"
+  ],
+  "isolatedPort": 3194,
+  "generatedPasswordsPrintedToToolOutput": false,
+  "launcherSha256": "7827e89c3a6eccbf77bb15968d64f6d90500c3df36ab0867ff8d62d64bbd1cee",
+  "serverSha256": "88964cbdf747db1c8dfce7d5794f84434e15155c33c68def9c0be3d3d6b0ac02"
+}

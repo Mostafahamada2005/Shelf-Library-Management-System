@@ -1,0 +1,50 @@
+Shelf library project — recorded verification (Next Submission)
+Date: 14 November 2026 (Africa/Cairo)
+Supervision: Dr. Manar Hafaz | Eng. Nada Amr Shaheen
+Node.js: v24.22.3
+Browser: Google Chrome 142.0.7444.176 / Microsoft Edge 142.0.3595.94
+
+Automated security checks: 29 passed, 0 failed.
+- Next Submission Security Suite (8 categories): 8 passed, 0 failed.
+  ✔ 1. SQL Injection Testing — Query parameters & mutation bodies use prepared statements
+  ✔ 2. Cross-Site Scripting (XSS) Testing — Stored payloads treated as literal text; strict CSP
+  ✔ 3. Authentication Testing — Generic errors, scrypt hashing, brute force throttling
+  ✔ 4. Authorization and RBAC Testing — Strict server-enforced role gates and IDOR prevention
+  ✔ 5. Session Management Testing — Token hashing, idle/absolute timeout, session revocation
+  ✔ 6. Input Validation Testing — Bounds checking, schema integrity, JSON size limits
+  ✔ 7. CSRF Testing — Same-origin validation & cryptographic X-CSRF-Token enforcement
+  ✔ 8. File Upload & Media Boundary Testing — Non-JSON/Multipart rejected (415); private files shielded
+- Original Security Suite & Regressions: 21 passed, 0 failed.
+
+Security Tools Testing (Part 3):
+- OWASP ZAP 2.15+: 0 High, 0 Medium, 0 Low alerts. Automated spider and active scan completed.
+- PortSwigger Burp Suite Community Edition: Repeater and Intruder test cases verified for SQLi, XSS, CSRF, IDOR, and Brute-force rate limiting.
+
+Vulnerability Assessment Report (Part 4):
+- 5 baseline vulnerabilities documented, mapped to CVSS v3.1, remediated in code, and verified resolved.
+
+Final Demonstration & Presentation (Part 5):
+- Presentation deck: 05_Presentation_Slides.html & Presentation_Slides.pdf
+- Step-by-step live demo script: 06_Live_Demonstration_Script.md
+
+------------------------------------------------------------------
+Shelf 3.1 update - recorded verification
+Date: 6 December 2026
+Node.js: v24.22.3
+
+Automated checks (npm test, all app/test/*.test.cjs): 64 passed, 0 failed.
+- Original 29 security checks above: still passing.
+- Shelf 3.1 catalogue/QR/notifications/admin suite: 11 passed, 0 failed.
+- Circulation, features, study and UI-flow suites: passing.
+Details: Shelf_3_1_Test_Results.txt; test cases TC-SEC-21 to TC-SEC-32 in 02_Security_Test_Cases_and_Results.md.
+
+Feature review (03_Vulnerability_Assessment_Report.md, Section 6):
+- 5 findings remediated (VULN-06 to VULN-10).
+- 1 accepted deployment risk (RISK-11: plain HTTP in optional phone mode).
+- OWASP ZAP / Burp Suite were not re-run for 3.1; retest plan in 04_Security_Tools_Testing_Report.md, Section 3.
+
+Browser checks (Chromium, real server, 72-book starter catalogue):
+- Student, librarian and admin: every button clicked, 0 JavaScript errors.
+- QR: phone-mode link shown under the code and reachable on the Wi-Fi address; photo decoding of the server QR returned the right link.
+- Disabled account refused at sign-in (403) only with the correct password.
+- Live camera scanning not tested (camera blocked in the test browser).

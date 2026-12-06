@@ -1,0 +1,8 @@
+app/data/
+app/backups/
+work/browser-profile/
+work/test-data/
+node_modules/
+.env
+*.key
+*.pem

@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "checks": [
+    "student sign-in",
+    "borrow and return through UI",
+    "librarian add book",
+    "stored XSS rendered as text",
+    "admin accounts",
+    "audit log",
+    "mobile without horizontal overflow",
+    "no browser JavaScript errors"
+  ],
+  "browser": "155.0.8059.40",
+  "viewport": [
+    1440,
+    1000
+  ],
+  "mobile": [
+    390,
+    844
+  ]
+}

@@ -1,0 +1,65 @@
+Shelf 3 — final automated verification
+Node.js 24.22.3
+Command: cd app && npm test
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> shelf-library@2.0.0 test
+> node --test test/*.test.cjs
+
+✔ registration creates student only, supports sign-in and rejects duplicates (1637.41862ms)
+✔ saved books and reading progress are private; invalid progress rejected (11.598692ms)
+✔ queue priority, cancellation, one renewal, ownership and waiting readers enforced (13.628336ms)
+✔ purchase votes toggle, group membership protects notes (14.165419ms)
+✔ book reports private, staff response and location assignment restricted (9.580149ms)
+✔ feature endpoints require session and CSRF; QR endpoint generates local SVG (17.707018ms)
+✔ QR handovers wait for staff confirmation, create a loan once, and process returns (14.880353ms)
+✔ queue releases every available copy to readers in order (4.56534ms)
+✔ pending handovers can be cancelled by their owner, but not another reader (5.074247ms)
+✔ librarians manage subject and level while students cannot (5.82898ms)
+✔ 1. SQL Injection Testing — Query parameters & mutation bodies use prepared statements (1414.658514ms)
+✔ 2. Cross-Site Scripting (XSS) Testing — Stored payloads treated as literal text; strict CSP (13.42001ms)
+✔ 3. Authentication Testing — Generic errors, scrypt hashing, brute force throttling (327.589924ms)
+✔ 4. Authorization and RBAC Testing — Strict server-enforced role gates and IDOR prevention (323.524433ms)
+✔ 5. Session Management Testing — Token hashing, idle/absolute timeout, session revocation (284.71251ms)
+✔ 6. Input Validation Testing — Bounds checking, schema integrity, JSON size limits (11.357472ms)
+✔ 7. CSRF Testing — Same-origin validation & cryptographic X-CSRF-Token enforcement (9.565988ms)
+✔ 8. File Upload & Media Boundary Testing — Non-JSON/Multipart rejected (415); private files shielded (5.312793ms)
+✔ revoked administrator cannot complete a role change already in progress (951.532145ms)
+✔ logout stops a librarian book write already in progress (119.10161ms)
+✔ session expiry stops a staff write already in progress (106.858821ms)
+✔ active student loans remain visible beyond the history display limit (27.07425ms)
+✔ malformed JSON returns a controlled error and preserves service and records (12.803043ms)
+✔ protected endpoints reject anonymous users; secrets stay out of responses (1757.959813ms)
+✔ CSRF token and same-origin checks reject forged state changes (8.785487ms)
+✔ RBAC is enforced by the server on staff and administration routes (18.05812ms)
+✔ ownership prevents reading or returning another student’s loan (9.985923ms)
+✔ parameterized SQL treats injection as data and does not alter tables (1.972293ms)
+✔ server validation rejects overlong text, unknown fields and invalid quantities (15.416259ms)
+✔ stored markup remains literal data; CSP disallows inline script (4.321057ms)
+✔ concurrent borrowing of the last copy permits exactly one loan (7.295431ms)
+✔ loan rules stop duplicates, fourth loans and invalid inventory reductions (26.651796ms)
+✔ admin manages roles; changes revoke sessions and self-demotion is blocked (156.423964ms)
+✔ password changes revoke all sessions; old credentials fail (986.671911ms)
+✔ logout revokes session; expired sessions stop working (9.314614ms)
+✔ audit records cannot be updated or deleted through normal SQL (0.59812ms)
+✔ static allowlist and host validation protect local data (5.811344ms)
+✔ backup snapshot preserves database consistency and logical records (5.360634ms)
+✔ login errors are generic and repeated attempts are throttled (412.382854ms)
+✔ courses: staff create and assign reading; enrolment and chapter guidance persist (863.725436ms)
+✔ plans and private research: ownership, progress limits and folder boundaries (19.528367ms)
+✔ rooms: capacity, overlap, ownership, check-in window and no-show release (16.584077ms)
+✔ publication metadata: rejects unsafe URLs, requires access rights, emits citation warnings (12.523708ms)
+✔ preferences are private and card lookup is staff-only; checkout batches are atomic (25.820936ms)
+✔ research help and consultation slots: staff replies and exclusive reservations (13.044302ms)
+✔ donations: acceptance required before cataloguing; duplicates add one copy only (12.486843ms)
+✔ inventory and demand data are staff-only; scans update counts without duplication (19.650808ms)
+✔ UI flows: registration, login, catalogue, saved books, progress, renewal, groups and reports (1812.897645ms)
+ℹ tests 48
+ℹ suites 0
+ℹ pass 48
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3572.202849

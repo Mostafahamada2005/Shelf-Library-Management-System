@@ -1,0 +1,77 @@
+const fs=require('node:fs');
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+function svg(width,height,content){return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto-start-reverse"><path d="M0 0 L9 4.5 L0 9z" fill="#355774"/></marker><marker id="auditArrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto-start-reverse"><path d="M0 0 L9 4.5 L0 9z" fill="#73849a"/></marker></defs><rect width="100%" height="100%" fill="white"/><style>text{font-family:Segoe UI,Arial,sans-serif;fill:#162b41;font-size:19px}.title{font-weight:600;font-size:20px}.label{font-size:18px;fill:#355774;paint-order:stroke;stroke:white;stroke-width:6;stroke-linejoin:round}</style>${content}</svg>`;}
+function label(x,y,text,cls='label',anchor='middle'){return `<text x="${x}" y="${y}" class="${cls}" text-anchor="${anchor}">${esc(text)}</text>`;}
+function box(x,y,w,h,lines,{process=false,store=false,dashed=false,fill='#f0f5f8'}={}){
+  let shape=store?`<path d="M${x+w} ${y} H${x} V${y+h} H${x+w} M${x+10} ${y} V${y+h}" fill="${fill}" stroke="#355774" stroke-width="2"/>`:`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${process?16:2}" fill="${fill}" stroke="#355774" stroke-width="2" ${dashed?'stroke-dasharray="9 6"':''}/>`;
+  const first=y+h/2-(lines.length-1)*14;
+  return shape+lines.map((t,i)=>label(x+w/2,first+i*28,t,i===0?'title':'', 'middle')).join('');
+}
+function edge(d,text,x,y,{both=false,audit=false}={}){return `<path d="${d}" fill="none" stroke="${audit?'#73849a':'#355774'}" stroke-width="2.3" ${audit?'stroke-dasharray="5 4"':''} marker-end="url(#${audit?'auditArrow':'arrow'})" ${both?'marker-start="url(#arrow)"':''}/>`+(text?label(x,y,text):'');}
+function boundary(x,y,w,h,text){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="none" stroke="#9b6d39" stroke-width="2.4" stroke-dasharray="10 7"/>`+label(x+15,y+26,text,'title','start');}
+let d='';
+d+=boundary(250,115,525,755,'TB1  Browser / phone → server');
+d+=boundary(880,115,245,640,'TB2  OS storage');
+d+=boundary(250,900,875,160,'TB3  Local backup');
+d+=box(20,255,175,90,['E1 Student','Untrusted','browser / phone'],{fill:'#fff'});
+d+=box(20,395,175,90,['E2 Librarian','Untrusted','browser'],{fill:'#fff'});
+d+=box(20,535,175,90,['E3 Admin','Untrusted','browser'],{fill:'#fff'});
+d+=box(290,310,180,120,['P1 Identity &','HTTP boundary','Auth/session'],{process:true});
+d+=box(550,160,180,100,['P2 Catalogue','Search / edit','Import / reviews'],{process:true});
+d+=box(550,370,180,100,['P3 Circulation','Loans / holds','Fines / notices'],{process:true});
+d+=box(550,580,180,100,['P4 Admin','Accounts / roles','Disable / reset'],{process:true});
+d+=box(300,780,400,60,['P5 Audit recording & reading'],{process:true});
+d+=box(905,170,195,90,['D1 Identities','Users / sessions'],{store:true});
+d+=box(905,372,195,104,['D2 Library','Books / loans','Reviews / notices'],{store:true});
+d+=box(905,610,195,90,['D3 Audit','Event records'],{store:true});
+d+=label(1000,738,'One SQLite file','label');
+d+=`<path d="M195 300 H215 V580 H195 M195 440 H215" fill="none" stroke="#355774" stroke-width="2.3"/><circle cx="215" cy="370" r="4" fill="#355774"/><circle cx="215" cy="440" r="4" fill="#355774"/>`;
+d+=edge('M215 370 H290','F1',251,355,{both:true});
+d+=edge('M380 310 V70 H1000 V170','F2 accounts / sessions',680,57,{both:true});
+d+=edge('M470 350 H500 V210 H550','F3',522,194,{both:true});
+d+=edge('M470 390 H510 V420 H550','F4',513,409,{both:true});
+d+=edge('M380 430 V630 H550','F5',469,617,{both:true});
+d+=edge('M730 210 H810 V390 H905','F6',810,292,{both:true});
+d+=edge('M730 420 H905','F7',817,408,{both:true});
+d+=edge('M730 630 H850 V230 H905','F9',850,530,{both:true});
+d+=edge('M420 430 V750 H500 V780','',0,0,{audit:true});
+d+=`<path d="M640 260 H760 V730 H500 V780 M640 470 H760 M640 680 H760" fill="none" stroke="#73849a" stroke-width="2.3" stroke-dasharray="5 4"/><circle cx="760" cy="470" r="4" fill="#73849a"/><circle cx="760" cy="680" r="4" fill="#73849a"/>`;
+d+=label(611,754,'F8 audit events');
+d+=edge('M580 680 V780','F10',614,715,{both:true});
+d+=edge('M700 810 H825 V650 H905','F11',859,797,{both:true});
+d+=box(20,945,175,90,['E4 Operator','Local terminal'],{fill:'#fff'});
+d+=box(300,940,235,95,['P6 Backup CLI','VACUUM INTO'],{process:true});
+d+=box(905,940,195,95,['D4 Backups','Snapshot files'],{store:true});
+d+=edge('M195 990 H300','F12',248,973);
+d+=edge('M1000 755 V880 H500 V940','F13 snapshot read',704,865);
+d+=edge('M535 990 H905','F14 snapshot write',715,973);
+const dfd=svg(1150,1080,d);
+let a='';
+a+=box(25,30,285,100,['E1–E3 Browser','Untrusted user requests'],{fill:'#fff'});
+a+=box(420,30,675,100,['Deployment: trusted HTTPS reverse proxy','TLS, edge request limits, network monitoring'],{dashed:true,fill:'#fffaf1'});
+a+=edge('M310 80 H420','HTTPS',365,66);
+a+=edge('M757 130 V205','Proxy → loopback',880,181);
+a+=`<rect x="245" y="205" width="570" height="485" rx="10" fill="none" stroke="#355774" stroke-width="2.4"/>`+label(260,231,'Implemented Node.js application','title','start');
+a+=box(285,255,490,100,['P1 Authentication & session boundary','scrypt · cookies · CSRF · Host/Origin · limits'],{process:true});
+a+=box(275,425,165,90,['P2 Catalogue','Atomic import','Safe text output'],{process:true});
+a+=box(450,425,165,90,['P3 Circulation','Owner checks','Atomic loans'],{process:true});
+a+=box(625,425,165,90,['P4 Admin','RBAC / disable','Session revoke'],{process:true});
+a+=edge('M530 355 V389 H357 V425','Authenticated request + server authorization',530,381);
+a+=edge('M530 389 V425','',0,0);a+=edge('M530 389 H707 V425','',0,0);
+a+=box(285,580,490,80,['P5 Audit recording & review','Attributed events; append-only SQL'],{process:true});
+a+=edge('M357 515 V590','F8',335,560,{audit:true});a+=edge('M530 515 V590','',0,0,{audit:true});a+=edge('M707 515 V590','',0,0,{audit:true});
+a+=edge('M165 130 V305 H285','Local demo:',139,200,{both:true});a+=label(131,228,'loopback HTTP');a+=label(131,256,'(phone mode:');a+=label(131,284,'opt-in LAN)');
+a+=box(860,545,235,125,['Deployment: protected','off-host logs & alerts','Review failed logins','and denied actions'],{dashed:true,fill:'#fffaf1'});
+a+=edge('M775 620 H860','Export',818,606,{audit:true});
+a+=boundary(245,720,850,215,'Deployment: restricted OS access + encrypted storage');
+a+=box(285,780,490,95,['One SQLite database','D1 users/sessions · D2 books/loans · D3 audit'],{store:true});
+a+=box(860,780,200,95,['P6 → D4','Local snapshot','Encrypt backups'],{store:true});
+a+=edge('M530 690 V780','P1–P5: bound SQL / transactions',530,713,{both:true});
+a+=edge('M775 825 H860','Backup',818,811);
+a+=label(580,970,'Solid = implemented local control. Dashed = deployment addition.','label');
+a+=label(580,1000,'The default prototype uses HTTP and unencrypted SQLite files.','label');
+const architecture=svg(1150,1030,a);
+fs.mkdirSync('submission/diagrams',{recursive:true});
+fs.writeFileSync('submission/diagrams/data-flow.svg',dfd);
+fs.writeFileSync('submission/diagrams/secure-architecture.svg',architecture);
+module.exports={dfd,architecture,svg,label,box,edge,boundary};

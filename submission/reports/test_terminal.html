@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body { background: #0c1017; color: #f0f6fc; font-family: Consolas, monospace; padding: 24px; margin: 0; font-size: 14px; }
+  .term-header { background: #161b22; padding: 12px 16px; border-radius: 8px 8px 0 0; border: 1px solid #30363d; border-bottom: none; display: flex; gap: 8px; align-items: center; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+  .dot-r { background: #ff5f56; }
+  .dot-y { background: #ffbd2e; }
+  .dot-g { background: #27c93f; }
+  .term-title { color: #8b949e; font-size: 13px; margin-left: 10px; }
+  .term-body { background: #0d1117; padding: 20px; border-radius: 0 0 8px 8px; border: 1px solid #30363d; line-height: 1.6; }
+  .cmd { color: #58a6ff; font-weight: bold; }
+  .pass { color: #3fb950; font-weight: bold; }
+  .info { color: #8b949e; }
+  .summary { background: #161b22; padding: 14px; border-radius: 6px; border-left: 4px solid #3fb950; margin-top: 16px; }
+</style>
+</head>
+<body>
+<div class="term-header">
+  <span class="dot dot-r"></span>
+  <span class="dot dot-y"></span>
+  <span class="dot dot-g"></span>
+  <span class="term-title">PowerShell — Security Testing (Security in Software Engineering)</span>
+</div>
+<div class="term-body">
+  <div class="cmd">PS C:\Library_Project\app&gt; node --test test/next-submission-security.test.cjs</div>
+  <br>
+  <div><span class="pass">&#10004;</span> 1. SQL Injection Testing — Query parameters & mutation bodies use prepared statements (3213ms)</div>
+  <div><span class="pass">&#10004;</span> 2. Cross-Site Scripting (XSS) Testing — Stored payloads treated as literal text; strict CSP (31ms)</div>
+  <div><span class="pass">&#10004;</span> 3. Authentication Testing — Generic errors, scrypt hashing, brute force throttling (911ms)</div>
+  <div><span class="pass">&#10004;</span> 4. Authorization and RBAC Testing — Strict server-enforced role gates and IDOR prevention (913ms)</div>
+  <div><span class="pass">&#10004;</span> 5. Session Management Testing — Token hashing, idle/absolute timeout, session revocation (908ms)</div>
+  <div><span class="pass">&#10004;</span> 6. Input Validation Testing — Bounds checking, schema integrity, JSON size limits (25ms)</div>
+  <div><span class="pass">&#10004;</span> 7. CSRF Testing — Same-origin validation & cryptographic X-CSRF-Token enforcement (17ms)</div>
+  <div><span class="pass">&#10004;</span> 8. File Upload & Media Boundary Testing — Non-JSON/Multipart rejected (415); private files shielded (13ms)</div>
+  <div class="summary">
+    <div>&#8505; tests 8 &nbsp;|&nbsp; suites 0 &nbsp;|&nbsp; <strong style="color:#3fb950">pass 8</strong> &nbsp;|&nbsp; <strong>fail 0</strong> &nbsp;|&nbsp; cancelled 0 &nbsp;|&nbsp; skipped 0</div>
+    <div>&#8505; duration_ms 6327.0436</div>
+    <div style="color:#3fb950; font-weight:bold; margin-top:6px;">ALL 8 SECURITY TEST SUITES PASSED (100% SUCCESS RATE)</div>
+  </div>
+</div>
+</body>
+</html>

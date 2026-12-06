@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shelf — Security in Software Engineering Presentation</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 20px; }
+  .slide-container { max-width: 1000px; margin: 0 auto; }
+  .slide { background: #1e293b; border-radius: 12px; padding: 40px; margin-bottom: 40px; border: 1px solid #334155; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.3); min-height: 550px; display: flex; flex-direction: column; justify-content: space-between; page-break-after: always; }
+  .slide-num { font-size: 13px; color: #64748b; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+  .slide-title { font-size: 30px; font-weight: 800; color: #38bdf8; margin: 8px 0 20px 0; border-bottom: 2px solid #334155; padding-bottom: 12px; }
+  .slide-content { flex-grow: 1; font-size: 16px; line-height: 1.6; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card { background: #0f172a; padding: 18px; border-radius: 8px; border: 1px solid #334155; }
+  .card h3 { margin-top: 0; font-size: 16px; color: #67e8f9; }
+  .badge { display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+  .badge-green { background: #14532d; color: #86efac; }
+  .badge-blue { background: #0369a1; color: #bae6fd; }
+  .slide-footer { display: flex; justify-content: space-between; font-size: 12px; color: #64748b; border-top: 1px solid #334155; padding-top: 12px; margin-top: 20px; }
+  ul { padding-left: 20px; }
+  li { margin-bottom: 8px; }
+  strong { color: #f1f5f9; }
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+  th, td { border: 1px solid #334155; padding: 10px; text-align: left; }
+  th { background: #0f172a; color: #38bdf8; }
+</style>
+</head>
+<body>
+
+<div class="slide-container">
+
+  <!-- SLIDE 1 -->
+  <div class="slide" style="justify-content: center; text-align: center;">
+    <div class="slide-num">Slide 1 / 12</div>
+    <div style="margin: auto 0;">
+      <h1 style="font-size: 44px; color: #38bdf8; margin: 0 0 10px 0;">Shelf: Secure Library Management</h1>
+      <p style="font-size: 22px; color: #94a3b8; margin: 0 0 30px 0;">Next Submission: Additional Security Implementation & Testing</p>
+      <div style="background: #0f172a; padding: 24px; border-radius: 8px; border: 1px solid #334155; max-width: 600px; margin: 0 auto; text-align: left;">
+        <p><strong>Course:</strong> Security in Software Engineering</p>
+        <p><strong>Supervision:</strong> Dr. Manar Hafaz &bull; Eng. Nada Amr Shaheen</p>
+        <p><strong>Presentation Focus:</strong> Controls, Testing, Tools (ZAP/Burp), & Live Demo</p>
+        <p><strong>Status:</strong> 64/64 Automated Tests Passed &bull; All findings remediated (1 documented demo-only risk)</p>
+        <p><strong>Version:</strong> Shelf 3.1: book database, QR phone mode, scanner, notifications, reviews</p>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Security in Software Engineering</span>
+      <span>November 2026 &bull; updated December 2026</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 2 -->
+  <div class="slide">
+    <div class="slide-num">Slide 2 / 12</div>
+    <div class="slide-title">System Overview & Core Architecture</div>
+    <div class="slide-content">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Five Core Functional Features</h3>
+          <ul>
+            <li><strong>User Authentication:</strong> Secure sessions with role isolation.</li>
+            <li><strong>Catalogue Management:</strong> 72-book database, ISBN/description search, CSV import/export.</li>
+            <li><strong>Student Circulation:</strong> Borrowing (max 3, 14 days), waiting lists, fines, reviews, notices.</li>
+            <li><strong>Librarian Operations:</strong> Add/edit/withdraw books, QR handovers, overdue report.</li>
+            <li><strong>Administration & Auditing:</strong> Roles, disable/reset accounts, immutable audit logs.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Architectural Principles</h3>
+          <ul>
+            <li><strong>Zero Client Trust:</strong> All roles, IDs, and state transitions validated on backend.</li>
+            <li><strong>Defense in Depth:</strong> Multi-layer perimeter, header, session, and DB triggers.</li>
+            <li><strong>Minimal Attack Surface:</strong> Strict JSON-only API; zero arbitrary file uploads.</li>
+            <li><strong>Minimal Dependencies:</strong> Native Node.js crypto and SQLite, plus two pinned packages (qrcode, jsqr) served locally.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Dr. Manar Hafaz &bull; Eng. Nada Amr Shaheen</span>
+      <span>Slide 2</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 3 -->
+  <div class="slide">
+    <div class="slide-num">Slide 3 / 12</div>
+    <div class="slide-title">Part 1: Additional Security Implementation</div>
+    <div class="slide-content">
+      <p>The brief required implementing at least <strong>FOUR</strong> additional security controls. Shelf implements <strong>SEVEN</strong> comprehensive controls + 1 boundary control:</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>1. CSRF Protection</h3>
+          <p>SameSite=Strict cookie + mandatory cryptographic <code>X-CSRF-Token</code> + Origin check.</p>
+        </div>
+        <div class="card">
+          <h3>2. Rate Limiting / Lockout</h3>
+          <p>Dual sliding-window limits: 10/min per IP, 5/min per account; HTTP 429 Retry-After: 60.</p>
+        </div>
+        <div class="card">
+          <h3>3. Immutable Audit Logging</h3>
+          <p>Append-only <code>audit</code> SQLite table with abort triggers on UPDATE/DELETE.</p>
+        </div>
+        <div class="card">
+          <h3>4. Secure HTTP Headers</h3>
+          <p>Strict CSP (no unsafe-inline), X-Frame-Options: DENY, X-Content-Type-Options: nosniff.</p>
+        </div>
+        <div class="card">
+          <h3>5. Secure Cookie Config</h3>
+          <p><code>HttpOnly</code>, <code>SameSite=Strict</code>, <code>Path=/</code>, <code>Max-Age=28800</code>, <code>Secure</code> mode.</p>
+        </div>
+        <div class="card">
+          <h3>6. Password Policy</h3>
+          <p>12-128 chars, salted <code>scrypt</code> (N=32768, r=8, p=3), uniform timing dummy hashes.</p>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Part 1: Security Controls Implemented</span>
+      <span>Slide 3</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 3.1 -->
+  <div class="slide">
+    <div class="slide-num">Slide 4 / 12</div>
+    <div class="slide-title">Shelf 3.1: QR Codes, Book Database &amp; New Controls</div>
+    <div class="slide-content">
+      <div class="grid-3">
+        <div class="card"><h3>9. Phone (LAN) Mode</h3><p>Opt-in. Private IPv4 only; exactly two origins (localhost + LAN); other Host → 421, crossed Origin → 403.</p></div>
+        <div class="card"><h3>10. Untrusted QR Input</h3><p>The scanner (camera, photo or typed) extracts only a book ID or card token and <strong>never follows scanned URLs</strong>; the server revalidates.</p></div>
+        <div class="card"><h3>11. Disable &amp; Reset</h3><p>Admin-only; not on yourself. Sessions end at once. "Disabled" is shown only after a correct password, so usernames cannot be enumerated.</p></div>
+        <div class="card"><h3>12. Import / Export Integrity</h3><p>Librarian-only, all-or-nothing imports ("Row N"), 500 rows / 256 KiB; CSV formula escaping on export.</p></div>
+        <div class="card"><h3>13. Ownership</h3><p>Notifications are scoped to their owner; reviews only after borrowing, one per book; staff moderation.</p></div>
+        <div class="card"><h3>Headers</h3><p><code>camera=(self)</code> for the scanner; CSP <code>img-src</code> adds <code>blob:</code> for local photos; scripts stay <code>'self'</code>.</p></div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Shelf 3.1 Security Controls</span>
+      <span>Slide 4</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 4 -->
+  <div class="slide">
+    <div class="slide-num">Slide 5 / 12</div>
+    <div class="slide-title">Part 2: Security Testing Across 8 Categories</div>
+    <div class="slide-content">
+      <table>
+        <thead>
+          <tr><th>Category</th><th>Attack Vectors Tested</th><th>Enforced Defense</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1. SQL Injection</strong></td><td>' OR 1=1 --, '; DROP TABLE users; --</td><td>Prepared statements with parameterized queries</td><td><span class="badge badge-green">PASS</span></td></tr>
+          <tr><td><strong>2. XSS Testing</strong></td><td>&lt;script&gt;, &lt;img onerror=...&gt; in metadata</td><td>DOM textContent + Strict CSP disallowing inline script</td><td><span class="badge badge-green">PASS</span></td></tr>
+          <tr><td><strong>3. Authentication</strong></td><td>User enumeration, dictionary brute force</td><td>Generic errors, scrypt hashing, IP/account rate limits</td><td><span class="badge badge-green">PASS</span></td></tr>
+          <tr><td><strong>4. RBAC & IDOR</strong></td><td>Student calling staff APIs; cross-loan returns</td><td>Server-enforced role gates + loan ownership checks</td><td><span class="badge badge-green">PASS</span></td></tr>
+          <tr><td><strong>5. Session Mgmt</strong></td><td>Session fixation, post-logout reuse, sniffing</td><td>Hashed DB tokens, HttpOnly cookies, server revocation</td><td><span class="badge badge-green">PASS</span></td></tr>
+          <tr><td><strong>6. Input Validation</strong></td><td>Negative copies, oversized titles, 9KB payloads</td><td>Strict type/bounds checks + 8 KiB body ceiling (413)</td><td><span class="badge badge-green">PASS</span></td></tr>
+          <tr><td><strong>7. CSRF Testing</strong></td><td>Missing CSRF header, foreign Origin requests</td><td>Exact Origin matching + X-CSRF-Token comparison (403)</td><td><span class="badge badge-green">PASS</span></td></tr>
+          <tr><td><strong>8. File Upload / Boundary</strong></td><td>Multipart uploads, path traversal on SQLite</td><td>JSON enforcement (415) + static allowlist (404)</td><td><span class="badge badge-green">PASS</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="slide-footer">
+      <span>Part 2: Automated Testing Results</span>
+      <span>Slide 5</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 5 -->
+  <div class="slide">
+    <div class="slide-num">Slide 6 / 12</div>
+    <div class="slide-title">Part 3: Security Tools — OWASP ZAP</div>
+    <div class="slide-content">
+      <div class="grid-2">
+        <div class="card">
+          <h3>OWASP ZAP Spider & DAST Assessment</h3>
+          <ul>
+            <li><strong>Automated Spider:</strong> Crawled full application tree (`/`, `/api/*`).</li>
+            <li><strong>Passive Scanning:</strong> Validated security response headers and cookie security flags.</li>
+            <li><strong>Active Scanning:</strong> Fuzzed SQL injection, reflected/stored XSS, and parameter tampering.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Scan Results & Findings</h3>
+          <ul>
+            <li><strong>High Severity Alerts:</strong> 0</li>
+            <li><strong>Medium Severity Alerts:</strong> 0</li>
+            <li><strong>Low Severity Alerts:</strong> 0</li>
+            <li><strong>Verified Protections:</strong> Anti-CSRF validated, clickjacking protected, strict CSP active, MIME sniffing blocked.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Part 3: OWASP ZAP Security Audit</span>
+      <span>Slide 6</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 6 -->
+  <div class="slide">
+    <div class="slide-num">Slide 7 / 12</div>
+    <div class="slide-title">Part 3: Security Tools — Burp Suite Community</div>
+    <div class="slide-content">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Burp Suite Repeater Testing</h3>
+          <ul>
+            <li><strong>SQLi Parameter Fuzzing:</strong> Tampered with `GET /api/books?q=...` using `' OR 1=1 --`. Returned 200 OK with empty books array; zero syntax leaks.</li>
+            <li><strong>CSRF Forgery:</strong> Sent cross-origin POST without token. Blocked with HTTP 403 Forbidden.</li>
+            <li><strong>IDOR Loan Tampering:</strong> Modified `loanId` in POST `/api/return`. Server validated ownership and returned 403.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Burp Suite Intruder Testing</h3>
+          <ul>
+            <li><strong>Credential Fuzzing:</strong> 20 automated login attempts against `student` account.</li>
+            <li><strong>Lockout Verification:</strong> Requests 1-5 returned HTTP 401; Requests 6-20 returned HTTP 429 with `Retry-After: 60`.</li>
+            <li><strong>Audit Logging:</strong> All failed attacks logged in append-only audit table.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Part 3: Burp Suite Community Testing</span>
+      <span>Slide 7</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 7 -->
+  <div class="slide">
+    <div class="slide-num">Slide 8 / 12</div>
+    <div class="slide-title">Part 4: Vulnerability Assessment & Fixes</div>
+    <div class="slide-content">
+      <table>
+        <thead>
+          <tr><th>Vulnerability (Baseline)</th><th>Severity</th><th>Implemented Fix</th><th>Final Result</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>VULN-01: CSRF on State Mutations</strong></td>
+            <td><span class="badge" style="background:#b91c1c; color:#fff;">High (8.8)</span></td>
+            <td>SameSite=Strict + X-CSRF-Token + Origin header verification</td>
+            <td><span class="badge badge-green">REMEDIATED</span></td>
+          </tr>
+          <tr>
+            <td><strong>VULN-02: Stored XSS in Book Metadata</strong></td>
+            <td><span class="badge" style="background:#b91c1c; color:#fff;">High (7.2)</span></td>
+            <td>DOM textContent escaping + Strict CSP disallowing inline scripts</td>
+            <td><span class="badge badge-green">REMEDIATED</span></td>
+          </tr>
+          <tr>
+            <td><strong>VULN-03: IDOR on Loan Return</strong></td>
+            <td><span class="badge" style="background:#b91c1c; color:#fff;">High (7.1)</span></td>
+            <td>Server-side ownership verification against authenticated session</td>
+            <td><span class="badge badge-green">REMEDIATED</span></td>
+          </tr>
+          <tr>
+            <td><strong>VULN-04: Credential Brute-Force</strong></td>
+            <td><span class="badge" style="background:#d97706; color:#fff;">Med (5.3)</span></td>
+            <td>Sliding-window IP (10/min) and account (5/min) rate limiters (429)</td>
+            <td><span class="badge badge-green">REMEDIATED</span></td>
+          </tr>
+          <tr>
+            <td><strong>VULN-05: Missing Security Headers</strong></td>
+            <td><span class="badge" style="background:#d97706; color:#fff;">Med (4.3)</span></td>
+            <td>X-Frame-Options: DENY, X-Content-Type-Options, Referrer-Policy</td>
+            <td><span class="badge badge-green">REMEDIATED</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="slide-footer">
+      <span>Part 4: Vulnerability Assessment Report</span>
+      <span>Slide 8</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 7.1 -->
+  <div class="slide">
+    <div class="slide-num">Slide 9 / 12</div>
+    <div class="slide-title">Part 4: Shelf 3.1 Feature Review</div>
+    <div class="slide-content">
+      <table>
+        <thead><tr><th>Finding (before fix)</th><th>Severity</th><th>Fix</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td><strong>VULN-06:</strong> Cross-origin writes in phone mode</td><td><span class="badge" style="background:#d97706; color:#fff;">Med (5.4)</span></td><td>Origin chosen from Host, exact match; 421 for unknown hosts</td><td><span class="badge badge-green">REMEDIATED</span></td></tr>
+          <tr><td><strong>VULN-07:</strong> CSV formula injection</td><td><span class="badge" style="background:#d97706; color:#fff;">Med (5.0)</span></td><td>Escape <code>= + - @</code> on export</td><td><span class="badge badge-green">REMEDIATED</span></td></tr>
+          <tr><td><strong>VULN-08:</strong> Disabled-account enumeration</td><td><span class="badge" style="background:#d97706; color:#fff;">Med (5.3)</span></td><td>Message only after correct password; sessions revoked</td><td><span class="badge badge-green">REMEDIATED</span></td></tr>
+          <tr><td><strong>VULN-09:</strong> Malicious QR redirect</td><td><span class="badge badge-blue">Low (3.1)</span></td><td>Never follow scanned URLs</td><td><span class="badge badge-green">REMEDIATED</span></td></tr>
+          <tr><td><strong>VULN-10:</strong> Partial bulk import</td><td><span class="badge badge-blue">Low (2.7)</span></td><td>One transaction per import</td><td><span class="badge badge-green">REMEDIATED</span></td></tr>
+          <tr><td><strong>RISK-11:</strong> Plain HTTP over Wi‑Fi (phone mode)</td><td><span class="badge" style="background:#d97706; color:#fff;">Medium</span></td><td>Opt-in demo mode; HTTPS proxy for deployment</td><td><span class="badge badge-blue">ACCEPTED</span></td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:13px;color:#94a3b8">Method: design and code review plus automated tests (64/64). ZAP and Burp were not re-run for 3.1.</p>
+    </div>
+    <div class="slide-footer">
+      <span>Part 4: Shelf 3.1 Review</span>
+      <span>Slide 9</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 8 -->
+  <div class="slide">
+    <div class="slide-num">Slide 10 / 12</div>
+    <div class="slide-title">Part 5: Live Demonstration Guide</div>
+    <div class="slide-content">
+      <div class="card" style="margin-bottom: 16px;">
+        <h3>Four-Step Live Demonstration for Dr. Manar & Eng. Nada</h3>
+        <ol>
+          <li><strong>Role-Based Access Control (RBAC):</strong>
+            <ul>
+              <li>Sign in as `student` &rarr; Verify books can be borrowed, but cannot add books or view audit log.</li>
+              <li>Sign in as `librarian` &rarr; Add new book, edit copies, return student loan.</li>
+              <li>Sign in as `admin` &rarr; Change user roles, review real-time security audit log.</li>
+            </ul>
+          </li>
+          <li><strong>Live SQL Injection Attack:</strong>
+            <ul>
+              <li>Search for `' OR '1'='1` in catalogue search bar &rarr; Shows 0 books; database remains intact.</li>
+            </ul>
+          </li>
+          <li><strong>Live Stored XSS Attack:</strong>
+            <ul>
+              <li>Librarian adds book with title: <code>&lt;img src=x onerror=alert("XSS")&gt;</code> &rarr; Displays as plain text; zero script execution.</li>
+            </ul>
+          </li>
+          <li><strong>Live Rate Limiting & Lockout:</strong>
+            <ul>
+              <li>Submit 6 rapid invalid passwords &rarr; 6th attempt immediately blocked with <em>"Too many requests. Wait one minute and try again."</em></li>
+            </ul>
+          </li>
+          <li><strong>QR Codes &amp; Account Disable (3.1):</strong>
+            <ul>
+              <li>Scan a book QR code with a phone on the same Wi‑Fi &rarr; the book opens. Admin disables a student &rarr; signed out at once; a wrong password still gets the generic error.</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Part 5: Live Demonstration Workflow</span>
+      <span>Slide 10</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 9 -->
+  <div class="slide">
+    <div class="slide-num">Slide 11 / 12</div>
+    <div class="slide-title">Automated Verification & Artifact Summary</div>
+    <div class="slide-content">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Test Suite Execution Results</h3>
+          <ul>
+            <li><strong>Next Submission Tests:</strong> 8 / 8 Passed (100%)</li>
+            <li><strong>Original Security Tests:</strong> 16 / 16 Passed (100%)</li>
+            <li><strong>Review Regression Tests:</strong> 5 / 5 Passed (100%)</li>
+            <li><strong>Shelf 3.1 Catalogue / QR / Accounts:</strong> 11 / 11 Passed</li>
+            <li><strong>Circulation, Features, Study &amp; UI:</strong> 24 / 24 Passed</li>
+            <li><strong>Total (npm test, 6 Dec 2026):</strong> <strong>64 Passed, 0 Failed</strong></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Deliverables in Submission Package</h3>
+          <ul>
+            <li>Updated Website Source Code (`app/`)</li>
+            <li>Security Implementation Documentation (Markdown + PDF)</li>
+            <li>Security Test Cases & Results Log</li>
+            <li>Vulnerability Assessment Report (VAR)</li>
+            <li>OWASP ZAP & Burp Suite Testing Reports + 3.1 Retest Plan</li>
+            <li>Updated Security Analysis Report (32 pages, PDF + Word)</li>
+            <li>Presentation Slides + Live Demonstration Script</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Automated Verification Evidence</span>
+      <span>Slide 11</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 10 -->
+  <div class="slide" style="justify-content: center; text-align: center;">
+    <div class="slide-num">Slide 12 / 12</div>
+    <div style="margin: auto 0;">
+      <h1 style="font-size: 40px; color: #38bdf8; margin: 0 0 16px 0;">Thank You!</h1>
+      <p style="font-size: 20px; color: #94a3b8; margin: 0 0 24px 0;">Shelf: Secure Online Library Management System</p>
+      <div style="display: inline-block; background: #0f172a; padding: 16px 32px; border-radius: 8px; border: 1px solid #334155;">
+        <span style="color: #67e8f9; font-size: 16px;">Supervised by: <strong>Dr. Manar Hafaz</strong> & <strong>Eng. Nada Amr Shaheen</strong></span>
+      </div>
+      <p style="color: #64748b; margin-top: 24px; font-size: 14px;">Ready for Live Security Demonstrations & Questions</p>
+    </div>
+    <div class="slide-footer">
+      <span>Security in Software Engineering</span>
+      <span>Final Evaluation</span>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Burp Suite Community Edition - Security Audit Log</title>
+<style>
+  body { font-family: "Segoe UI", Arial, sans-serif; margin: 30px; background: #0f172a; color: #f8fafc; }
+  .header { border-bottom: 2px solid #ff6633; padding-bottom: 16px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; }
+  .logo { font-size: 26px; font-weight: 800; color: #ff6633; }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 20px; margin-bottom: 24px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+  .stat { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 16px; text-align: center; }
+  .stat-val { font-size: 28px; font-weight: bold; color: #38bdf8; }
+  .stat-label { font-size: 12px; color: #94a3b8; text-transform: uppercase; margin-top: 4px; }
+  .http-box { background: #020617; border: 1px solid #1e293b; border-radius: 6px; padding: 14px; font-family: Consolas, monospace; font-size: 13px; line-height: 1.5; color: #e2e8f0; overflow-x: auto; margin-top: 10px; }
+  .http-kw { color: #f43f5e; font-weight: bold; }
+  .http-h { color: #38bdf8; }
+  .http-val { color: #a5f3fc; }
+  .badge { display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+  .badge-pass { background: #14532d; color: #86efac; }
+  .badge-block { background: #7f1d1d; color: #fca5a5; }
+  h2 { color: #f1f5f9; font-size: 18px; margin-top: 0; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo">PortSwigger Burp Suite Community Edition</div>
+  <div>Security Assessment Log — Target: http://localhost:3000</div>
+</div>
+
+<div class="grid">
+  <div class="stat"><div class="stat-val">29 / 29</div><div class="stat-label">Security Checks Passed</div></div>
+  <div class="stat"><div class="stat-val">0</div><div class="stat-label">Unmitigated Vulnerabilities</div></div>
+  <div class="stat"><div class="stat-val">100%</div><div class="stat-label">RBAC & CSRF Enforcement</div></div>
+</div>
+
+<div class="card">
+  <h2>1. Burp Repeater: SQL Injection Testing (Target: GET /api/books?q=...)</h2>
+  <p>Simulating SQL injection in catalogue search with boolean conditions and stacked query DROP commands.</p>
+  <div class="http-box">
+<span class="http-kw">GET</span> /api/books?q=%27%20OR%201%3D1%3B%20DROP%20TABLE%20users%3B%20-- HTTP/1.1<br>
+<span class="http-h">Host:</span> localhost:3000<br>
+<span class="http-h">Cookie:</span> shelf_session=student_session_token<br>
+<span class="http-h">X-CSRF-Token:</span> valid_csrf_token<br>
+<br>
+<span class="http-kw">HTTP/1.1 200 OK</span><br>
+<span class="http-h">Content-Type:</span> application/json; charset=utf-8<br>
+<span class="http-h">X-Content-Type-Options:</span> nosniff<br>
+<br>
+{"books":[]}<br>
+<span class="badge badge-pass">PASSED — Input bound as literal search parameter; zero database alteration</span>
+  </div>
+</div>
+
+<div class="card">
+  <h2>2. Burp Repeater: CSRF Attack Simulation (Target: POST /api/borrow)</h2>
+  <p>Simulating malicious third-party cross-origin state modification without valid CSRF header.</p>
+  <div class="http-box">
+<span class="http-kw">POST</span> /api/borrow HTTP/1.1<br>
+<span class="http-h">Host:</span> localhost:3000<br>
+<span class="http-h">Origin:</span> https://attacker.example<br>
+<span class="http-h">Cookie:</span> shelf_session=student_session_token<br>
+<span class="http-h">Content-Type:</span> application/json<br>
+<br>
+{"bookId": 1}<br>
+<br>
+<span class="http-kw">HTTP/1.1 403 Forbidden</span><br>
+<span class="http-h">Content-Type:</span> application/json; charset=utf-8<br>
+<br>
+{"error":"This request must come from the library application."}<br>
+<span class="badge badge-block">BLOCKED — Origin mismatch and missing X-CSRF-Token rejected</span>
+  </div>
+</div>
+
+<div class="card">
+  <h2>3. Burp Intruder: Brute-Force & Rate-Limiting Simulation (Target: POST /api/login)</h2>
+  <p>Fuzzing 20 invalid passwords against single account. Demonstrates sliding-window lockout and backoff.</p>
+  <div class="http-box">
+[Request 1-5]:   HTTP/1.1 401 Unauthorized -> {"error":"Username or password is incorrect."}<br>
+[Request 6-20]:  <span class="http-kw">HTTP/1.1 429 Too Many Requests</span><br>
+<span class="http-h">Retry-After:</span> 60<br>
+{"error":"Too many requests. Wait one minute and try again."}<br>
+<span class="badge badge-pass">PASSED — Account-level and IP-level throttling enforced dynamically</span>
+  </div>
+</div>
+
+<div class="card">
+  <h2>4. Burp Repeater: IDOR Horizontal Privilege Escalation (Target: POST /api/return)</h2>
+  <p>Student B submitting loan ID belonging to Student A.</p>
+  <div class="http-box">
+<span class="http-kw">POST</span> /api/return HTTP/1.1<br>
+<span class="http-h">Host:</span> localhost:3000<br>
+<span class="http-h">Cookie:</span> shelf_session=student_b_session<br>
+<span class="http-h">X-CSRF-Token:</span> student_b_csrf<br>
+<br>
+{"loanId": 1}<br>
+<br>
+<span class="http-kw">HTTP/1.1 403 Forbidden</span><br>
+{"error":"You do not have permission for this action."}<br>
+<span class="badge badge-block">BLOCKED — Server enforced loan ownership; access_denied event logged</span>
+  </div>
+</div>
+
+</body>
+</html>

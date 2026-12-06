@@ -1,0 +1,57 @@
+Shelf 2 — automated verification
+Node.js 24.22.3
+Command: cd app && npm ci && npm test
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> shelf-library@2.0.0 test
+> node --test test/*.test.cjs
+
+✔ registration creates student only, supports sign-in and rejects duplicates (1741.334639ms)
+✔ saved books and reading progress are private; invalid progress rejected (8.479463ms)
+✔ queue priority, cancellation, one renewal, ownership and waiting readers enforced (11.727596ms)
+✔ purchase votes toggle, group membership protects notes (13.904033ms)
+✔ book reports private, staff response and location assignment restricted (9.660721ms)
+✔ feature endpoints require session and CSRF; QR endpoint generates local SVG (22.324438ms)
+✔ QR handovers wait for staff confirmation, create a loan once, and process returns (15.315232ms)
+✔ queue releases every available copy to readers in order (4.574254ms)
+✔ pending handovers can be cancelled by their owner, but not another reader (5.379932ms)
+✔ librarians manage subject and level while students cannot (5.742793ms)
+✔ 1. SQL Injection Testing — Query parameters & mutation bodies use prepared statements (1468.78198ms)
+✔ 2. Cross-Site Scripting (XSS) Testing — Stored payloads treated as literal text; strict CSP (14.274864ms)
+✔ 3. Authentication Testing — Generic errors, scrypt hashing, brute force throttling (303.484709ms)
+✔ 4. Authorization and RBAC Testing — Strict server-enforced role gates and IDOR prevention (332.757282ms)
+✔ 5. Session Management Testing — Token hashing, idle/absolute timeout, session revocation (286.317502ms)
+✔ 6. Input Validation Testing — Bounds checking, schema integrity, JSON size limits (22.198882ms)
+✔ 7. CSRF Testing — Same-origin validation & cryptographic X-CSRF-Token enforcement (10.156402ms)
+✔ 8. File Upload & Media Boundary Testing — Non-JSON/Multipart rejected (415); private files shielded (4.155712ms)
+✔ revoked administrator cannot complete a role change already in progress (1030.705134ms)
+✔ logout stops a librarian book write already in progress (118.403769ms)
+✔ session expiry stops a staff write already in progress (113.583247ms)
+✔ active student loans remain visible beyond the history display limit (17.54905ms)
+✔ malformed JSON returns a controlled error and preserves service and records (6.886754ms)
+✔ protected endpoints reject anonymous users; secrets stay out of responses (1812.122688ms)
+✔ CSRF token and same-origin checks reject forged state changes (9.544146ms)
+✔ RBAC is enforced by the server on staff and administration routes (15.709939ms)
+✔ ownership prevents reading or returning another student’s loan (9.403167ms)
+✔ parameterized SQL treats injection as data and does not alter tables (2.29938ms)
+✔ server validation rejects overlong text, unknown fields and invalid quantities (12.676998ms)
+✔ stored markup remains literal data; CSP disallows inline script (4.792699ms)
+✔ concurrent borrowing of the last copy permits exactly one loan (7.901173ms)
+✔ loan rules stop duplicates, fourth loans and invalid inventory reductions (26.041447ms)
+✔ admin manages roles; changes revoke sessions and self-demotion is blocked (147.843124ms)
+✔ password changes revoke all sessions; old credentials fail (999.238575ms)
+✔ logout revokes session; expired sessions stop working (8.646553ms)
+✔ audit records cannot be updated or deleted through normal SQL (0.503459ms)
+✔ static allowlist and host validation protect local data (5.309517ms)
+✔ backup snapshot preserves database consistency and logical records (4.236152ms)
+✔ login errors are generic and repeated attempts are throttled (456.527531ms)
+✔ UI flows: registration, login, catalogue, saved books, progress, renewal, groups and reports (1483.930397ms)
+ℹ tests 40
+ℹ suites 0
+ℹ pass 40
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3692.908144

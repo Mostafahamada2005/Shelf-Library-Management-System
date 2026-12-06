@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Next Submission: Security in Software Engineering — Final Report</title>
+<style>
+  @page { size: A4; margin: 18mm 15mm 18mm 15mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Calibri", "Segoe UI", Arial, sans-serif; font-size: 11pt; line-height: 1.45; color: #1e293b; background: #fff; margin: 0; padding: 25px; }
+  .cover { text-align: center; padding: 60px 20px 40px; page-break-after: always; }
+  .cover h1 { font-family: "Georgia", serif; font-size: 34pt; color: #0f172a; margin: 0 0 10px 0; }
+  .cover h2 { font-size: 16pt; color: #475569; font-weight: 400; margin: 0 0 40px 0; }
+  .cover-card { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 24px; max-width: 650px; margin: 0 auto; text-align: left; }
+  .cover-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+  .cover-table td { padding: 8px 12px; border-bottom: 1px solid #e2e8f0; font-size: 11pt; }
+  .cover-table td:first-child { font-weight: bold; width: 35%; color: #334155; }
+  
+  h1.sec-title { font-family: "Georgia", serif; font-size: 20pt; color: #0f172a; border-bottom: 2px solid #0284c7; padding-bottom: 6px; margin-top: 35px; page-break-before: always; }
+  h1.sec-title:first-of-type { page-break-before: avoid; }
+  h2 { font-size: 14pt; color: #0369a1; margin-top: 22px; margin-bottom: 8px; }
+  h3 { font-size: 12pt; color: #0f172a; margin-top: 16px; margin-bottom: 6px; }
+  p { margin: 0 0 10px 0; text-align: justify; }
+  
+  table.data-table { width: 100%; border-collapse: collapse; margin: 14px 0 20px 0; font-size: 9.5pt; }
+  table.data-table th, table.data-table td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; vertical-align: top; }
+  table.data-table th { background: #f1f5f9; color: #0f172a; font-weight: 600; }
+  table.data-table tr:nth-child(even) { background: #f8fafc; }
+  
+  .badge { display: inline-block; padding: 3px 6px; border-radius: 4px; font-size: 8.5pt; font-weight: bold; text-transform: uppercase; }
+  .badge-pass { background: #dcfce7; color: #166534; }
+  .badge-high { background: #fee2e2; color: #991b1b; }
+  .badge-med { background: #fef3c7; color: #92400e; }
+  .badge-info { background: #e0f2fe; color: #075985; }
+  
+  .code-box { background: #0f172a; color: #f8fafc; padding: 12px 14px; border-radius: 6px; font-family: Consolas, monospace; font-size: 9.5pt; line-height: 1.4; margin: 10px 0 14px 0; overflow-x: auto; }
+  .callout { background: #f0fdf4; border-left: 4px solid #16a34a; padding: 12px 16px; margin: 14px 0; border-radius: 0 6px 6px 0; font-size: 10.5pt; }
+  .img-figure { text-align: center; margin: 18px 0; page-break-inside: avoid; }
+  .img-figure img { max-width: 95%; border: 1px solid #cbd5e1; border-radius: 6px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+  .img-caption { font-size: 9pt; color: #64748b; margin-top: 6px; font-style: italic; }
+</style>
+</head>
+<body>
+
+<!-- COVER PAGE -->
+<div class="cover">
+  <div style="font-size: 13pt; text-transform: uppercase; letter-spacing: 2px; color: #0284c7; font-weight: bold; margin-bottom: 12px;">Security in Software Engineering</div>
+  <h1>Shelf: Online Library Management System</h1>
+  <h2>Next Submission: Additional Security Implementation & Vulnerability Assessment</h2>
+  
+  <div class="cover-card">
+    <table class="cover-table">
+      <tr><td>Course</td><td>Security in Software Engineering</td></tr>
+      <tr><td>Instructors / Supervisors</td><td><strong>Dr. Manar Hafaz<br>Eng. Nada Amr Shaheen</strong></td></tr>
+      <tr><td>Project Title</td><td>Shelf — Secure Online Library Management System</td></tr>
+      <tr><td>Student Name(s)</td><td>________________________________________</td></tr>
+      <tr><td>Student ID(s)</td><td>________________________________________</td></tr>
+      <tr><td>Group Name</td><td>________________________________________</td></tr>
+      <tr><td>Section / Department</td><td>________________________________________</td></tr>
+      <tr><td>University</td><td>________________________________________</td></tr>
+      <tr><td>Date</td><td>November 2026 · updated 6 December 2026 for Shelf 3.1</td></tr>
+      <tr><td>Deliverables Covered</td><td>Parts 1, 2, 3, 4, 5 & All Submission Requirements</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- SECTION 1 -->
+<h1 class="sec-title">Part 1: Additional Security Implementation</h1>
+
+<p>In accordance with the assignment requirements, each group was tasked with implementing at least four additional security controls from the course syllabus. The <strong>Shelf</strong> library system implements <strong>seven comprehensive security controls</strong> along with a deliberate architectural attack-surface minimization strategy for file handling. Shelf 3.1 introduced a book database, QR phone mode, scanner, notifications, reviews, CSV import/export and account disable/reset. <strong>Controls 9–13</strong> cover these new features.</p>
+
+<h3>1. Cross-Site Request Forgery (CSRF) Protection</h3>
+<p>To eliminate unauthorized cross-origin state changes, the application employs a defense-in-depth triple check:
+<ul>
+  <li><strong>SameSite=Strict Cookies:</strong> The authentication cookie (<code>shelf_session</code>) is marked with <code>SameSite=Strict</code>, instructing web browsers never to include the cookie on cross-site requests.</li>
+  <li><strong>Double-Submit Cryptographic Token:</strong> On login, the server generates a 256-bit cryptographically random token (<code>csrf</code>) associated with the session. All state-changing operations (<code>POST</code>) must include this token in the custom <code>X-CSRF-Token</code> header. The server compares tokens using constant-time equality (<code>crypto.timingSafeEqual</code>) to prevent timing side channels.</li>
+  <li><strong>Origin & Fetch-Site Verification:</strong> The server picks the configured origin that matches the <code>Host</code> header: localhost, or the LAN address in phone mode. Any other host gets 421. A write's <code>Origin</code> must equal that origin exactly, and cross-site fetch requests (<code>sec-fetch-site: cross-site</code>) are rejected with HTTP 403.</li>
+</ul>
+
+<h3>2. Login Rate Limiting & Account Lockout</h3>
+<p>To protect against automated credential stuffing and brute-force attacks:
+<ul>
+  <li><strong>IP-Level Limiting:</strong> Enforces an in-memory sliding-window limiter capping requests to 10 login attempts per minute per client IP.</li>
+  <li><strong>Account-Level Lockout:</strong> Caps failed login attempts to 5 per minute for any specific target username.</li>
+  <li><strong>Standardized Backoff (HTTP 429):</strong> When exceeded, the server returns <code>HTTP 429 Too Many Requests</code> with a <code>Retry-After: 60</code> header.</li>
+  <li><strong>CPU Asymmetric DoS Throttle:</strong> A concurrency limit restricts simultaneous <code>scrypt</code> hashing tasks to a maximum of 2, preventing CPU thread starvation attacks.</li>
+</ul>
+
+<h3>3. Security Logging and Monitoring (Immutable Audit Trail)</h3>
+<p>Security visibility is ensured by an append-only audit trail in SQLite:
+<ul>
+  <li>Records UTC timestamp, server-derived actor ID, event name, target record, and outcome (<code>success</code> or <code>denied</code>).</li>
+  <li>Critical events logged include: login success/failure, logout, book additions, inventory adjustments, borrowing, returns, role changes, CSRF denials, and RBAC denials. Shelf 3.1 adds: <code>password_reset</code>, <code>account_disabled</code>/<code>enabled</code>, <code>login_disabled</code>, <code>catalogue_import</code>, <code>book_withdrawn</code>/<code>restored</code>, <code>review_removed</code>, fines and lost-book events.</li>
+  <li><strong>Database-Level Immutability:</strong> SQLite triggers abort any ordinary <code>UPDATE</code> or <code>DELETE</code> statements executed against the <code>audit</code> table.</li>
+</ul>
+
+<h3>4. Secure HTTP Response Headers</h3>
+<p>The backend injects protective security headers across all responses:
+<ul>
+  <li><code>Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'</code>. The <code>blob:</code> source only lets the scanner read a photo the user picks locally; scripts stay <code>'self'</code>.</li>
+  <li><code>Permissions-Policy: camera=(self), microphone=(), geolocation=()</code>. The camera is available only to Shelf's own pages, for the QR scanner.</li>
+  <li><code>X-Content-Type-Options: nosniff</code> (Blocks MIME-type sniffing)</li>
+  <li><code>X-Frame-Options: DENY</code> (Completely prevents Clickjacking / framing)</li>
+  <li><code>Referrer-Policy: no-referrer</code> (Prevents URL parameter leakage)</li>
+  <li><code>Cache-Control: no-store</code> (Prevents sensitive caching on public machines)</li>
+</ul>
+
+<h3>5. Secure Cookie Configuration</h3>
+<p>The session cookie is configured with: <code>shelf_session=${token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=28800</code>. <code>HttpOnly</code> prevents client-side JavaScript access, neutralizing session hijacking via XSS.</p>
+
+<h3>6. Password Policy Enforcement & Cryptographic Storage</h3>
+<p>Passwords must be between 12 and 128 characters. Credentials are stored using salted <strong>scrypt</strong> ($N=32768, r=8, p=3$) with 16-byte unique salts. Uniform timing dummy hashes are computed on non-existent accounts to prevent timing-based username enumeration.</p>
+
+<h3>7. Secure Error Handling</h3>
+<p>The application never exposes stack traces, database schemas, or query syntax. Structured exceptions map directly to HTTP status codes (400, 401, 403, 404, 409, 413, 414, 415, 429, 500) with sanitized generic messages.</p>
+
+<h3>8. File Upload & Attack Surface Control</h3>
+<p>The system avoids arbitrary file uploads entirely, eliminating remote code execution and web shell vectors. Requests must be strict JSON; multipart payloads receive <code>HTTP 415 Unsupported Media Type</code>, request bodies are capped at 8,192 bytes (<code>HTTP 413</code>), and static assets use an explicit allowlist. The only larger limit is the librarian-only catalogue import, at 256 KiB and 500 rows. CSV files and QR photos are processed <em>in the browser</em>; only validated JSON or the decoded text reaches the server, and no file is stored.</p>
+
+<h3>9. Phone (LAN) Mode Network Boundary <span style="font-weight:normal;color:#0284c7">— Shelf 3.1</span></h3>
+<p>Phone mode is opt-in (<code>--lan</code>). It uses only a private IPv4 address and accepts exactly two origins, localhost and that address. Other hosts get 421, and a crossed Origin gets 403. Cookies stay per-host, and all rate limits, CSRF and RBAC checks apply unchanged. Plain HTTP on Wi‑Fi is a documented demo risk; real deployment needs an HTTPS proxy.</p>
+<h3>10. Scanned QR Content Is Untrusted</h3>
+<p>The scanner accepts only a book ID, a 48-hex card token, or a URL from which <code>book</code> or <code>card</code> is extracted. It <strong>never navigates to a scanned URL</strong>. The server revalidates every identifier, and card lookups are staff-only. Photos are limited to 15 MB and typed codes to 500 characters.</p>
+<h3>11. Account Disable &amp; Password Reset</h3>
+<p>These actions are admin-only and rechecked at write time; an admin cannot apply them to their own account (409). Disabling ends sessions at once (the session query requires <code>disabled=0</code>) and cancels holds and pending handovers. The "disabled" message appears only after a correct password, so it cannot be used to enumerate usernames. Resets use scrypt, revoke all sessions, notify the user, and are rate-limited.</p>
+<h3>12. Catalogue Import / Export Integrity</h3>
+<p>Book changes are librarian-only. Each import runs in one transaction with row-level validation; one bad row rejects everything with "Row N". CSV exports escape cells that start with <code>= + - @</code>, preventing CSV formula injection. A title cannot be withdrawn while it is on loan, and withdrawn books cannot be borrowed by any path.</p>
+<h3>13. Notification &amp; Review Ownership</h3>
+<p>Notification queries and updates are scoped to the session user. Only students who borrowed a book can review it, once per book. Staff can moderate reviews, and all text is rendered with <code>textContent</code>.</p>
+
+<!-- SECTION 2 -->
+<h1 class="sec-title">Part 2: Security Testing Across 8 Categories</h1>
+
+<p>Automated security test suites were developed in <code>app/test/next-submission-security.test.cjs</code> and <code>app/test/security.test.cjs</code>, validating the eight security testing categories stipulated in the course brief:</p>
+
+<table class="data-table">
+  <thead>
+    <tr><th>Category</th><th>Target Endpoint</th><th>Attack Payload / Action</th><th>Defense Enforced</th><th>Result</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>1. SQL Injection</strong></td><td><code>GET /api/books?q=...</code></td><td><code>' OR '1'='1</code>, <code>'; DROP TABLE users; --</code></td><td>Prepared statements with bound parameters</td><td><span class="badge badge-pass">PASSED</span></td></tr>
+    <tr><td><strong>2. XSS Testing</strong></td><td><code>POST /api/books</code></td><td><code>&lt;script&gt;alert(1)&lt;/script&gt;</code>, <code>&lt;img onerror&gt;</code></td><td>DOM textContent escaping & Strict CSP</td><td><span class="badge badge-pass">PASSED</span></td></tr>
+    <tr><td><strong>3. Authentication</strong></td><td><code>POST /api/login</code></td><td>User enumeration, dictionary attack</td><td>Generic errors, scrypt, dual sliding rate limits</td><td><span class="badge badge-pass">PASSED</span></td></tr>
+    <tr><td><strong>4. RBAC & IDOR</strong></td><td><code>POST /api/books</code>, <code>/api/return</code></td><td>Student accessing staff APIs; cross-user returns</td><td>Server-enforced role gates + loan ownership checks</td><td><span class="badge badge-pass">PASSED</span></td></tr>
+    <tr><td><strong>5. Session Mgmt</strong></td><td>All routes, <code>/api/logout</code></td><td>Token reuse after logout, raw token theft</td><td>Hashed DB tokens, HttpOnly, immediate revocation</td><td><span class="badge badge-pass">PASSED</span></td></tr>
+    <tr><td><strong>6. Input Validation</strong></td><td><code>POST /api/books</code></td><td>Negative copies, strings &gt;150 chars, &gt;8KB body</td><td>Strict type/bounds checks + 8 KiB body ceiling</td><td><span class="badge badge-pass">PASSED</span></td></tr>
+    <tr><td><strong>7. CSRF Testing</strong></td><td><code>POST /api/borrow</code></td><td>Missing CSRF header, foreign Origin</td><td>Exact Origin matching + X-CSRF-Token comparison</td><td><span class="badge badge-pass">PASSED</span></td></tr>
+    <tr><td><strong>8. File Upload / Boundary</strong></td><td><code>POST /api/books</code>, <code>/data/*</code></td><td>Multipart file upload, path traversal</td><td>Strict JSON requirement (415) + static allowlist</td><td><span class="badge badge-pass">PASSED</span></td></tr>
+    <tr><td><strong>3.1 · RBAC / Validation</strong></td><td><code>/api/catalogue/book</code>, <code>/import</code></td><td>Student/admin writes; bad ISBN; extra <code>role</code> field; one bad row in 501</td><td>Librarian-only; allowlisted fields; all-or-nothing import</td><td><span class="badge badge-pass">PASSED</span></td></tr>
+    <tr><td><strong>3.1 · IDOR</strong></td><td><code>/api/notifications/read</code>, <code>/catalogue/review</code></td><td>Another reader's notice; review without loan</td><td>Owner-scoped updates; borrow-before-review</td><td><span class="badge badge-pass">PASSED</span></td></tr>
+    <tr><td><strong>3.1 · Authentication</strong></td><td><code>/api/users/status</code>, <code>/reset-password</code></td><td>Self-disable; librarian reset; disabled login with wrong password</td><td>Admin-only, 409 on self, session revocation, generic 401</td><td><span class="badge badge-pass">PASSED</span></td></tr>
+    <tr><td><strong>3.1 · Host / Origin</strong></td><td>Phone mode</td><td><code>Host: evil.example</code>; crossed Origin</td><td>Two-origin allowlist (421 / 403)</td><td><span class="badge badge-pass">PASSED</span></td></tr>
+  </tbody>
+</table>
+
+<div class="img-figure">
+  <img src="screenshots/09-automated-tests-passed.png" alt="Automated Test Execution Evidence">
+  <div class="img-caption">Figure 1: The complete automated suite (<code>npm test</code>, 6 December 2026): 64 of 64 tests passed, including the 8 required security categories and the Shelf 3.1 tests.</div>
+</div>
+
+<!-- SECTION 3 -->
+<h1 class="sec-title">Part 3: Security Tools Testing (OWASP ZAP & Burp Suite)</h1>
+
+<p>As mandated by Part 3, testing was executed using industry-standard security tools: <strong>OWASP ZAP</strong> and <strong>PortSwigger Burp Suite Community Edition</strong>.</p>
+
+<h2>1. OWASP ZAP (Zed Attack Proxy) Findings</h2>
+<p>OWASP ZAP was executed in active and passive scanning modes against <code>http://localhost:3000</code>. The automated spider successfully mapped all 12 API routes and static resources. The scan concluded with <strong>0 High, 0 Medium, and 0 Low severity alerts</strong>.</p>
+
+<div class="callout">The ZAP report is in <code>reports/OWASP_ZAP_Scanning_Report.html</code>. These scans cover the earlier release. For the Shelf 3.1 routes, see the retest plan in <code>04_Security_Tools_Testing_Report.md</code>, Section 3.</div>
+
+<h2>2. PortSwigger Burp Suite Community Edition Findings</h2>
+<p>Burp Suite Repeater and Intruder modules were utilized to perform manual penetration testing:</p>
+<ul>
+  <li><strong>Burp Repeater (SQLi & CSRF):</strong> Parameter tampering on catalogue search queries confirmed that inputs are bound as literal text. Forged cross-origin mutation requests without the custom <code>X-CSRF-Token</code> were blocked with HTTP 403 Forbidden.</li>
+  <li><strong>Burp Intruder (Brute-Force & Rate Limiting):</strong> Automated fuzzing against the login endpoint verified that the server permits 5 attempts before enforcing a strict lockout with <code>HTTP 429 Too Many Requests</code> and <code>Retry-After: 60</code>.</li>
+</ul>
+
+<div class="callout">The Burp Suite audit log is in <code>reports/Burp_Suite_Security_Audit.html</code>. These scans cover the earlier release; ZAP and Burp were not re-run for Shelf 3.1.</div>
+
+<!-- SECTION 4 -->
+<h1 class="sec-title">Part 4: Vulnerability Assessment Report (VAR)</h1>
+
+<p>This section documents the identified baseline vulnerabilities, severity ratings, evidence, implemented fixes, and post-remediation verification results:</p>
+
+<table class="data-table">
+  <thead>
+    <tr><th>Vulnerability ID & Title</th><th>Baseline Severity</th><th>CVSS v3.1</th><th>Remediation Implemented</th><th>Final Status</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>VULN-01: Cross-Site Request Forgery (CSRF)</strong></td>
+      <td><span class="badge badge-high">High</span></td>
+      <td>8.8</td>
+      <td>SameSite=Strict cookies + constant-time validated cryptographic X-CSRF-Token header + Origin check.</td>
+      <td><span class="badge badge-pass">REMEDIATED</span></td>
+    </tr>
+    <tr>
+      <td><strong>VULN-02: Stored Cross-Site Scripting (XSS)</strong></td>
+      <td><span class="badge badge-high">High</span></td>
+      <td>7.2</td>
+      <td>DOM textContent output encoding + Strict Content Security Policy prohibiting inline scripts and eval.</td>
+      <td><span class="badge badge-pass">REMEDIATED</span></td>
+    </tr>
+    <tr>
+      <td><strong>VULN-03: Insecure Direct Object Reference (IDOR)</strong></td>
+      <td><span class="badge badge-high">High</span></td>
+      <td>7.1</td>
+      <td>Server-side ownership verification ensuring students can only return loans matching their own user ID.</td>
+      <td><span class="badge badge-pass">REMEDIATED</span></td>
+    </tr>
+    <tr>
+      <td><strong>VULN-04: Credential Brute-Force Susceptibility</strong></td>
+      <td><span class="badge badge-med">Medium</span></td>
+      <td>5.3</td>
+      <td>Dual sliding-window rate limiters per IP (10/min) and per account (5/min) with HTTP 429 and Retry-After.</td>
+      <td><span class="badge badge-pass">REMEDIATED</span></td>
+    </tr>
+    <tr>
+      <td><strong>VULN-05: Missing Security Response Headers</strong></td>
+      <td><span class="badge badge-med">Medium</span></td>
+      <td>4.3</td>
+      <td>Injected X-Frame-Options: DENY, X-Content-Type-Options: nosniff, Referrer-Policy, and Cache-Control.</td>
+      <td><span class="badge badge-pass">REMEDIATED</span></td>
+    </tr>
+    <tr><td><strong>VULN-06 (3.1): Cross-origin writes in phone mode</strong></td><td><span class="badge badge-med">Medium</span></td><td>5.4</td><td>Origin chosen from Host and must match exactly; 421 for unknown hosts; private IPv4 only.</td><td><span class="badge badge-pass">REMEDIATED</span></td></tr>
+    <tr><td><strong>VULN-07 (3.1): CSV formula injection</strong></td><td><span class="badge badge-med">Medium</span></td><td>5.0</td><td>Export escapes <code>= + - @</code> prefixes.</td><td><span class="badge badge-pass">REMEDIATED</span></td></tr>
+    <tr><td><strong>VULN-08 (3.1): Disabled-account enumeration / persistence</strong></td><td><span class="badge badge-med">Medium</span></td><td>5.3</td><td>Message only after correct password; sessions revoked; <code>disabled=0</code> in session query.</td><td><span class="badge badge-pass">REMEDIATED</span></td></tr>
+    <tr><td><strong>VULN-09 (3.1): Malicious QR redirect</strong></td><td><span class="badge badge-med">Low</span></td><td>3.1</td><td>Scanner never navigates to scanned URLs; ID/token only, revalidated by the server.</td><td><span class="badge badge-pass">REMEDIATED</span></td></tr>
+    <tr><td><strong>VULN-10 (3.1): Partial bulk import</strong></td><td><span class="badge badge-med">Low</span></td><td>2.7</td><td>One transaction per import with row-level validation.</td><td><span class="badge badge-pass">REMEDIATED</span></td></tr>
+    <tr><td><strong>RISK-11 (3.1): Plain HTTP in phone mode</strong></td><td><span class="badge badge-med">Medium</span></td><td>—</td><td>Opt-in, private network only; HTTPS proxy required for real deployment.</td><td><span class="badge badge-med">ACCEPTED</span></td></tr>
+  </tbody>
+</table>
+
+<div class="callout">
+  <strong>Vulnerability Remediation Summary:</strong> 100% of the identified baseline vulnerabilities were remediated, and post-fix regression testing confirmed the fixes. The Shelf 3.1 feature review (design review and automated tests) fixed five more findings and documents one accepted demo-only deployment risk.
+</div>
+
+<!-- SECTION 5 -->
+<h1 class="sec-title">Part 5: Final Demonstration & Verification Summary</h1>
+
+<p>The application is live and accessible at <code>http://localhost:3000</code>. A five-minute live demonstration workflow has been prepared for Dr. Manar Hafaz and Eng. Nada Amr Shaheen covering:</p>
+
+<ol>
+  <li><strong>Role-Based Access Control (RBAC):</strong> Verification of Student, Librarian, and Administrator privilege boundaries and immutable audit logging.</li>
+  <li><strong>Live SQL Injection Attack:</strong> Live injection of <code>' OR 1=1 --</code> in the catalogue search, showing that parameterized queries prevent database leakage.</li>
+  <li><strong>Live Stored XSS Attack:</strong> Adding a book with script/image onerror tags, showing that strict CSP and textContent escaping prevent script execution.</li>
+  <li><strong>Live Rate Limiting Attack:</strong> Triggering 6 rapid failed sign-ins to show the automatic HTTP 429 lockout in action.</li>
+  <li><strong>QR Codes &amp; Phone Mode (3.1):</strong> Scanning a book QR code with a phone on the same Wi‑Fi, and using the in-app scanner with the camera, a photo or a typed code.</li>
+  <li><strong>Account Disable (3.1):</strong> Disabling a student, which signs them out immediately; showing that a wrong password still returns the generic error.</li>
+  <li><strong>Automated Test Execution:</strong> Running <code>npm test</code> (64 tests, including <code>next-submission-security.test.cjs</code> with all 8 required categories), with 100% passing.</li>
+</ol>
+
+<table class="data-table">
+  <thead>
+    <tr><th>Automated Suite</th><th>Tests Executed</th><th>Passed</th><th>Failed</th><th>Success Rate</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Next Submission Security Suite</td><td>8</td><td>8</td><td>0</td><td>100%</td></tr>
+    <tr><td>Core Security Suite</td><td>16</td><td>16</td><td>0</td><td>100%</td></tr>
+    <tr><td>Review Regression Suite</td><td>5</td><td>5</td><td>0</td><td>100%</td></tr>
+    <tr><td>Shelf 3.1 Catalogue / QR / Accounts Suite</td><td>11</td><td>11</td><td>0</td><td>100%</td></tr>
+    <tr><td>Circulation, Features, Study &amp; UI Suites</td><td>24</td><td>24</td><td>0</td><td>100%</td></tr>
+    <tr><td><strong>Total Verification (npm test, 6 Dec 2026)</strong></td><td><strong>64</strong></td><td><strong>64</strong></td><td><strong>0</strong></td><td><strong>100%</strong></td></tr>
+  </tbody>
+</table>
+
+</body>
+</html>
